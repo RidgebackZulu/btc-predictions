@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC Oracle | Cyberpunk Price Predictions</title>
+    <meta name="description" content="Track Bitcoin price predictions with a cyberpunk-themed interactive dashboard">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+    
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">₿</span>
+            <h1>BTC ORACLE</h1>
+        </div>
+        <div class="header-tagline">FUTURE PRICE PREDICTIONS</div>
+    </header>
+
+    <main class="container">
+        <!-- Price Chart Section -->
+        <section class="chart-section glass-card">
+            <div class="section-header">
+                <h2><span class="neon-text">PRICE</span> TIMELINE</h2>
+                <div class="current-price" id="currentPrice">
+                    <span class="label">CURRENT BTC</span>
+                    <span class="value">Loading...</span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Prediction Input Section -->
+        <section class="input-section glass-card">
+            <div class="section-header">
+                <h2><span class="neon-text cyan">ADD</span> PREDICTION</h2>
+            </div>
+            <form id="predictionForm" class="prediction-form">
+                <div class="form-group">
+                    <label for="xPostUrl">X POST URL</label>
+                    <input type="url" id="xPostUrl" placeholder="https://x.com/user/status/..." required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="predictionDate">TARGET DATE</label>
+                        <input type="date" id="predictionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="predictionPrice">PREDICTED PRICE ($)</label>
+                        <input type="number" id="predictionPrice" placeholder="150000" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">ADD TO ORACLE</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Predictions Log Section -->
+        <section class="log-section glass-card">
+            <div class="section-header">
+                <h2><span class="neon-text magenta">PREDICTION</span> LOG</h2>
+                <span class="entry-count" id="entryCount">0 ENTRIES</span>
+            </div>
+            <div class="predictions-list" id="predictionsList">
+                <div class="empty-state">
+                    <span class="empty-icon">◇</span>
+                    <p>No predictions yet. Add your first prediction above.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Prediction Details -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal glass-card" id="predictionModal">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-header">
+                <h3><span class="neon-text">PREDICTION</span> DETAILS</h3>
+            </div>
+            <div class="modal-content" id="modalContent">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-actions">
+                <a href="#" class="btn-link" id="modalXLink" target="_blank">VIEW X POST</a>
+                <button class="btn-delete" id="modalDelete">DELETE PREDICTION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModalOverlay">
+        <div class="modal glass-card" id="editModal">
+            <button class="modal-close" id="editModalClose">×</button>
+            <div class="modal-header">
+                <h3><span class="neon-text cyan">EDIT</span> PREDICTION</h3>
+            </div>
+            <form id="editForm" class="prediction-form">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editXPostUrl">X POST URL</label>
+                    <input type="url" id="editXPostUrl" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editDate">TARGET DATE</label>
+                        <input type="date" id="editDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPrice">PREDICTED PRICE ($)</label>
+                        <input type="number" id="editPrice" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">SAVE CHANGES</span>
+                    <span class="btn-glow"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>BTC ORACLE v1.0 | Data from CoinGecko API</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
